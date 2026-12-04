@@ -10,7 +10,7 @@ export default function Home() {
         <section className="study-hero" aria-labelledby="project-title">
           <div className="hero-copy">
             <p className="project-context">Oeran Research <span aria-hidden="true">/</span> AI report evaluation</p>
-            <h1 id="project-title">Does the evidence <em>support</em> the claim?</h1>
+            <h1 id="project-title">Does the claim <em>hold up?</em></h1>
             <p className="hero-description">A booking report can cite real records and still get the numbers wrong. Compare what a reviewer can see when the evidence changes.</p>
             <div className="project-actions">
               <a className="primary-link" href="#evidence">Inspect the evidence</a>
