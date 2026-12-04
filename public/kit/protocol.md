@@ -1,4 +1,4 @@
-# Folio pilot protocol · v1
+# ClaimLoupe pilot protocol · v1
 
 ## Research question
 
@@ -6,7 +6,7 @@ When reviewing an operational report, does seeing independently reconciled total
 
 ## Status and scope
 
-This release supplies the study software, synthetic records and a prospective pilot protocol. Human comprehension, completion times, recruitment feasibility and efficacy require consented reviewer data. The pilot is designed for 6–8 people who regularly interpret operational reports. Bound conclusions to the recruited population and these synthetic tasks. Record achieved recruitment and reasons for any early stop.
+This release supplies the study software, an independent public demo corpus and a prospective pilot protocol. Use demo sessions to exercise the workflow. The descriptions of research cases and recruitment below apply to the proposed human study. Human comprehension, completion times, recruitment feasibility and efficacy require consented reviewer data. The pilot is designed for 6–8 people who regularly interpret operational reports. Bound conclusions to the recruited population and these synthetic tasks. Record achieved recruitment and reasons for any early stop.
 
 ## Prepare the pilot
 
@@ -40,14 +40,14 @@ Release only the audiences and uses covered by the actual consent terms. Store a
 - Count all unresolved wrong assignments as approvals for the upper sensitivity bound. A zero denominator is undefined. Display the numerator and denominator alongside each rate.
 - For descriptive 95% intervals on false approval rates and differences, resample participants and cases independently with replacement. Weight each observed intersection by its two cluster multiplicities and retain arm assignments. Use 2,000 replicates, fixed seed 5813 and nearest-rank percentile limits. Suppress when a contributing arm has fewer than two people or two wrong cases or when fewer than 90% of replicates have valid denominators. Report an interval as “uninformative” if any contributing arm approved all or none of its assigned wrong reports, or if the two percentile limits coincide. Apply this rule to individual rates and pairwise differences. Resampling a constant approval indicator cannot estimate uncertainty about outcomes absent from the sample. Show the observed counts, rates and differences even when their intervals are unavailable.
 - Compare always-approve and the automatic numerical checker on exactly the same assigned case mix as each human arm. Both baselines return a verdict on every eligible report with a supported checker result. Treat checker performance as a boundary on the structured tasks.
-- Analyze development and any future held-out results separately. The current pilot allocates development cases only. Freeze the metric, eligibility, exclusions, primary contrast, error-origin handling, sensitivity analysis, precision target, evidence snapshot versions and protocol commit before enabling a held-out run. Log deviations with dates and reasons. Never tune adjudications to held-out response patterns.
+- Analyze development and any future held-out results separately. The proposed usability pilot allocates development cases only. Freeze the metric, eligibility, exclusions, primary contrast, error-origin handling, sensitivity analysis, precision target, evidence snapshot versions and protocol commit before enabling a held-out run. Log deviations with dates and reasons. Never tune adjudications to held-out response patterns.
 
 ## Reproduce the report
 
 Download the approved JSON export after closure and the provided Python script. Run with Python 3.8 or newer. It uses the standard library and makes no network requests.
 
 ```sh
-python3 analyze.py folio-decisions.json > folio-report.md
+python3 analyze.py claimloupe-decisions.json > claimloupe-report.md
 ```
 
 A report with zero eligible rows contains no human outcome estimates. During collection, the coordinator dashboard is provisional and can change as incomplete reviews expire or participants withdraw.
@@ -59,7 +59,7 @@ Debrief 6–8 reviewers about metric comprehension, the sufficiency of three min
 Before a main study, specify the smallest practically meaningful reduction in false approvals and acceptable losses in correct approvals and coverage. If recruitment is feasible, estimate precision and cost using pilot timings and between-person variation. The optional scenario below assumes a five-percentage-point half-width, ten extra paid minutes and 25 currency units per hour. Replace these illustrative inputs with agreed targets, measured overhead and local rates.
 
 ```sh
-python3 analyze.py folio-decisions.json --halfwidth-pp 5 --overhead-min 10 --hourly-rate 25 > folio-plan.md
+python3 analyze.py claimloupe-decisions.json --halfwidth-pp 5 --overhead-min 10 --hourly-rate 25 > claimloupe-plan.md
 ```
 
 The scenario requires at least six fully resolved pilot schedules. It estimates participant variation in the reconciliation-minus-raw false approval contrast, conditional on the observed task mix, and rounds enrollment up to a full allocation block. Confirm the proposed sample with simulation that varies both reviewers and cases. Include recruitment attrition, coordination, analysis and inference as separate budget lines. If the pilot cannot support a stable estimate, document the missing information and retain pilot status. Do not make a population efficacy claim from a usability pilot.

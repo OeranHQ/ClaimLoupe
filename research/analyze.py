@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Produce a Markdown report from a consent-permitted Folio v1 JSON export."""
+"""Produce a Markdown report from a consent-permitted ClaimLoupe v1 JSON export."""
 import argparse
 from collections import Counter
 import json
@@ -16,7 +16,7 @@ SEED = 5813
 
 def load_rows(document):
     if document.get("version") != 1 or not isinstance(document.get("rows"), list):
-        raise ValueError("Expected a Folio version 1 export with a rows array.")
+        raise ValueError("Expected a ClaimLoupe version 1 export with a rows array.")
     if document.get("closed") is not True:
         raise ValueError("Only a closed, anonymized study export is eligible for analysis.")
     rows = document["rows"]
@@ -183,7 +183,7 @@ def report_split(rows, split, draws):
 
 
 def report(rows, draws=2000):
-    out = ["# Folio pilot analysis", "",
+    out = ["# ClaimLoupe pilot analysis", "",
            f"{len(rows)} scored assignments · {len({r['participant_key'] for r in rows})} participants"
            f" · {len({r['case_id'] for r in rows})} distinct cases", ""]
     if not rows:
@@ -246,7 +246,7 @@ def plan(rows, halfwidth_pp, hourly_rate, overhead_min):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("export", help="Path to the approved Folio v1 JSON export")
+    parser.add_argument("export", help="Path to the approved ClaimLoupe v1 JSON export")
     parser.add_argument("--halfwidth-pp", type=float, help="Target half-width in percentage points for a planning scenario")
     parser.add_argument("--hourly-rate", type=float, help="Compensation per hour in the coordinator's currency")
     parser.add_argument("--overhead-min", type=float, help="Paid minutes beyond scored reviews per person")

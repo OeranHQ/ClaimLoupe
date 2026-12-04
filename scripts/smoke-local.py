@@ -1,4 +1,4 @@
-"""Check the local Folio HTTP server. --exercise is for a disposable database."""
+"""Check the local ClaimLoupe HTTP server. --exercise is for a disposable database."""
 import argparse
 from http.cookiejar import CookieJar
 import json

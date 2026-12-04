@@ -1,4 +1,4 @@
-# Folio decision export · v1
+# ClaimLoupe decision export · v1
 
 The coordinator downloads a JSON object with integer `version`, boolean `closed` and a `rows` array after closing and anonymizing the study. Each row represents one scored assignment for a consented, retained participant. Practice is excluded. A participant may have unfinished assignments. The protected dashboard can show provisional counts before closure.
 
