@@ -1,12 +1,55 @@
-import { BookOpen, Clock3, Table2, Files, Layers3, ClipboardCheck, FileSearch, Calculator, ListChecks, UsersRound, FlaskConical } from "lucide-react";
-import {StudyHeader,Footer} from "./site-frame";
-const conditions=[
-{icon:Table2,style:"mint",title:"Raw records",body:"Inspect the underlying booking records and assess the report directly.",id:"raw"},
-{icon:FileSearch,style:"gold",title:"Author evidence",body:"Review the source records alongside rows selected by the report author.",id:"author"},
-{icon:Calculator,style:"slate",title:"Independent reconciliation",body:"Compare the report with totals computed independently from the source records.",id:"independent"}
-];
-export default function Home(){return <div className="folio-shell"><StudyHeader page="overview"/><main className="folio-content"><div className="contextline"><span>Workspace</span><b>/</b>Study overview</div>
-<section className="study-hero"><div className="hero-copy"><span className="pilot-label"><i/>Pilot study</span><h1>Human review of<br/><em>AI reports.</em></h1><p>Which evidence helps people spot errors in AI-generated booking reports?</p><div className="hero-actions"><a href="/review" className="start-btn"><ClipboardCheck size={18}/>Enter review session</a><a href="/protocol" className="protocol-btn"><BookOpen size={17}/>Read protocol</a></div></div><div className="hero-art"><img src="/report-study.svg" alt="An illustrated booking report with a magnifying glass over its source table"/></div></section>
-<div className="overview-stats">{[{icon:Files,v:"30",t:"Development cases"},{icon:Layers3,v:"3",t:"Evidence conditions"},{icon:Clock3,v:"180s",t:"Per timed review"},{icon:UsersRound,v:"6–8",t:"Pilot reviewer target"}].map(({icon:Icon,v,t})=><div className="overview-stat" key={t}><span className="stat-icon"><Icon/></span><div><strong>{v}</strong><span>{t}</span></div></div>)}</div>
-<section className="conditions"><div className="section-title"><div><div className="eyeline"><FlaskConical/>Study design</div><h2>Evidence conditions</h2></div><a href="/protocol#conditions">Compare conditions</a></div><div className="condition-grid">{conditions.map(({icon:Icon,style,title,body,id})=><a key={id} className={'condition-card '+style} href={'/protocol#'+id}><span className="method-icon"><Icon/></span><h3>{title}</h3><p>{body}</p></a>)}</div></section>
-<section className="guide"><div><span className="eyeline"><ListChecks/>Participant guide</span><h2>Inside a review session</h2></div><div className="guide-list">{[["Consent and practice","Read the study terms, then try one untimed example."],["Review six reports","Inspect the metric and records, choose a verdict, and rate your confidence."],["Finish your session","Keep your withdrawal code if you may want to remove your data."]].map(([t,b],i)=><div key={t}><span>{i+1}</span><article><h3>{t}</h3><p>{b}</p></article></div>)}</div></section><Footer/></main></div>}
+import { BookOpen, ClipboardCheck } from "lucide-react";
+import { EvidenceWorkbench } from "./evidence-workbench";
+import { Footer, StudyHeader } from "./site-frame";
+
+export default function Home() {
+  return (
+    <div className="folio-shell">
+      <StudyHeader page="overview" />
+      <main id="main" className="site-width">
+        <section className="study-hero" aria-labelledby="project-title">
+          <div className="hero-copy">
+            <p className="project-context">Oeran Research <span aria-hidden="true">/</span> AI report evaluation</p>
+            <h1 id="project-title">Does the evidence <em>support</em> the claim?</h1>
+            <p className="hero-description">A booking report can cite real records and still get the numbers wrong. Compare what a reviewer can see when the evidence changes.</p>
+            <div className="project-actions">
+              <a className="primary-link" href="#evidence">Inspect the evidence</a>
+              <a className="text-link" href="/review">Try a review session</a>
+            </div>
+          </div>
+          <aside className="report-preview" aria-labelledby="preview-title">
+            <div className="preview-header">
+              <h2 id="preview-title">Example report</h2>
+              <span>SYNTHETIC</span>
+            </div>
+            <p>Share of paid bookings from repeat customers in June</p>
+            <dl className="preview-comparison">
+              <div><dt>Reported share</dt><dd>60<span>%</span></dd></div>
+              <div><dt>Reconciled share</dt><dd>50<span>%</span></dd></div>
+            </dl>
+            <dl className="preview-detail">
+              <div><dt>Repeat bookings</dt><dd>3</dd></div>
+              <div><dt>All paid bookings</dt><dd>6</dd></div>
+            </dl>
+          </aside>
+        </section>
+        <EvidenceWorkbench />
+        <section className="session-section" aria-labelledby="session-title">
+          <div>
+            <h2 id="session-title">Inside a review session</h2>
+            <p>Start with an untimed example, then assess six reports. You get three minutes per report to choose a verdict and record your confidence.</p>
+            <div className="project-actions">
+              <a className="primary-link" href="/review"><ClipboardCheck size={17} aria-hidden="true" /> Start a demo review</a>
+              <a className="text-link with-icon" href="/protocol"><BookOpen size={17} aria-hidden="true" /> Read the protocol</a>
+            </div>
+          </div>
+          <div className="study-note">
+            <h3>What the study measures</h3>
+            <p>Whether independent totals help reviewers catch more errors while preserving correct approvals and completion rates. The public demo uses synthetic examples. Human results are pending.</p>
+          </div>
+        </section>
+        <Footer />
+      </main>
+    </div>
+  );
+}

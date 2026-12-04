@@ -139,13 +139,14 @@ export default function ReviewPage() {
     stage === "complete" ? "Thank you for taking part. Keep the withdrawal code below if you may want your decisions removed before anonymization." :
     "Open the report when you are ready. Your three-minute timer starts when the report opens.";
 
-  return <main className="fr-page">
+  return <div className="fr-page">
+    <a className="skip-link" href="#main">Skip to review</a>
     <header className={active ? "fr-top fr-top-timed" : "fr-top"}><div className="fr-top-in">
-      <a className="fr-brand" href="/" aria-label="Folio study home"><img className="fr-brandmark" src="/favicon.svg" alt=""/>Folio</a>
+      <a className="fr-brand" href="/" aria-label="ClaimLoupe home"><img className="fr-brandmark" src="/favicon.svg" alt=""/>ClaimLoupe</a>
       <span className="fr-divider"/><span className="fr-workspace">Reviewer workspace</span>
       {active ? <div className={"fr-clock" + (remaining <= 30 ? " urgent" : "")}><Clock3 size={20}/><span role="timer" aria-label="Time remaining">{Math.floor(remaining / 60)}:{String(remaining % 60).padStart(2, "0")}</span></div> : <a className="fr-home" href="/">Study overview</a>}
     </div></header>
-    <div className="fr-shell">
+    <main id="main" className="fr-shell">
       {!withdrawn && stage !== "closed" && <nav aria-label="Session progress" className="fr-steps"><ol>{stageNames.map((s, i) => <li key={s} className={i < progress ? "done" : i === progress ? "current" : ""} aria-current={i === progress ? "step" : undefined}><span className="fr-step-bullet">{i < progress ? <Check size={12}/> : i + 1}</span>{s}</li>)}</ol></nav>}
       <div className="fr-intro">
         <div><div className="fr-label">{active || stage === "ready" ? `Report ${number} of ${study?.total}` : stage === "practice" ? "Untimed example" : "Report review study"}</div><h1 ref={heading} tabIndex={-1}>{title}</h1>{description && <p>{description}</p>}</div>
@@ -159,13 +160,13 @@ export default function ReviewPage() {
           <header className="fr-card-title"><ClipboardList size={20}/><h2>Participant consent</h2></header>
           <div className="fr-content">
             <h3>What you’ll do</h3><p>Complete one practice review, then judge six synthetic operational reports. Each timed report allows up to three minutes. Choose approve or reject and record how confident you are.</p>
-            <h3>How your decisions are used</h3><p>This pilot studies how evidence affects review quality. We record the case and evidence shown, your decision, confidence, timing and any timeout under a random participant ID. De-identified decisions may be analyzed and released for research.</p>
+            <h3>How your decisions are used</h3><p>This demo records the evidence shown, your decision, confidence, timing, and any timeout under a random session ID. These are demo responses.</p>
             <h3>Your choice</h3><p>Participation is voluntary. You can leave between reports and resume in this browser. Closing a timed report leaves its timer running. Before the coordinator closes and anonymizes the study, choose Withdraw in this browser or give the coordinator your withdrawal code to request removal.</p>
-            <label className="fr-check"><input type="checkbox" checked={agreed} onChange={e=>setAgreed(e.target.checked)}/><span>I understand the study and consent to the collection, analysis and release of my de-identified decisions.</span></label>
+            <label className="fr-check"><input type="checkbox" checked={agreed} onChange={e=>setAgreed(e.target.checked)}/><span>I understand how this demo stores my decisions and agree to continue.</span></label>
             <button type="button" className="fr-primary" disabled={!agreed || busy} onClick={()=>void request({ action:"consent", consent:true })}>Begin practice</button>
           </div>
         </section>
-        <aside className="fr-side-note"><BookOpen size={27}/><h2>Session guide</h2><dl><dt>Practice</dt><dd>One untimed example</dd><dt>Assigned reviews</dt><dd>6 reports</dd><dt>Time per report</dt><dd>3 minutes</dd><dt>Source material</dt><dd>Synthetic booking records</dd></dl><p><LockKeyhole size={16}/> Contact and payment details are handled separately.</p></aside>
+        <aside className="fr-side-note"><BookOpen size={27}/><h2>Session guide</h2><dl><dt>Practice</dt><dd>One untimed example</dd><dt>Assigned reviews</dt><dd>6 reports</dd><dt>Time per report</dt><dd>3 minutes</dd><dt>Source material</dt><dd>Synthetic booking records</dd></dl><p><LockKeyhole size={16}/> The demo asks for no contact details.</p></aside>
       </div>}
       {study && task && (stage === "practice" || active) && <div className="fr-review-grid">
         <div className="fr-sources">
@@ -191,7 +192,7 @@ export default function ReviewPage() {
         {stage === "ready" ? <button type="button" className="fr-primary" disabled={busy} onClick={()=>void request({action:"start",expectedOrdinal:number})}>Open report {number}</button> : <a href="/" className="fr-primary">Return to overview</a>}</div>
       </section>}
       {study?.participantKey && <footer className="fr-footer"><span>Withdrawal code <code>{study.participantKey}</code></span><button type="button" disabled={busy} onClick={()=>setWithdrawOpen(true)}>Withdraw from study</button></footer>}
-    </div>
+    </main>
     <dialog ref={dialog} className="fr-dialog" onCancel={()=>setWithdrawOpen(false)} aria-labelledby="fr-dialog-title"><div className="fr-label">Participation</div><h2 id="fr-dialog-title">Withdraw from the study?</h2><p>Withdrawing deletes your participant record and linked decisions before anonymization. This action is permanent.</p>{error && withdrawOpen && <p role="alert">{error}</p>}<div><button className="fr-secondary" onClick={()=>setWithdrawOpen(false)} disabled={busy}>Keep session</button><button className="fr-primary" disabled={busy} onClick={()=>void request({action:"withdraw"})}>Withdraw</button></div></dialog>
-  </main>;
+  </div>;
 }

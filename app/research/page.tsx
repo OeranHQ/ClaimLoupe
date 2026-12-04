@@ -85,15 +85,15 @@ export default function Research() {
   function download() {
     if (!snapshot?.closed) return;
     const url = URL.createObjectURL(new Blob([JSON.stringify(snapshot, null, 2)], {type:"application/json"}));
-    const a = document.createElement("a"); a.href = url; a.download = "folio-decisions.json"; a.click();
+    const a = document.createElement("a"); a.href = url; a.download = "claimloupe-decisions.json"; a.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
   const rows = snapshot?.rows ?? [];
   const selected = rows.filter(row => (split === "all" || row.split === split) && (origin === "all" || row.origin === origin));
   return <div className="coordinator">
     <StudyHeader page="research"/>
-    <main className="co-main">
-      <div className="co-intro"><div><p className="co-eyebrow">Research workspace</p><h1>Study coordinator</h1><p>Manage collection and examine how reviewers assess AI reports.</p></div>
+    <main id="main" className="co-main">
+      <div className="co-intro"><div><p className="co-eyebrow">Research workspace</p><h1>Study coordinator</h1><p>Inspect demo assignments, review outcomes, and collection controls.</p></div>
       {snapshot && <div className="co-tools"><span className="co-status">{snapshot.closed ? "Collection closed" : "Collection open"}</span><button className="co-secondary" onClick={signOut} disabled={busy}>Lock workspace</button></div>}</div>
       {!!alert && <p role="alert" className="co-error">{alert}</p>}
       {snapshot ? <>
