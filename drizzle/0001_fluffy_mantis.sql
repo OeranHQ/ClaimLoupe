@@ -1,0 +1,1 @@
+ALTER TABLE `study_state` ADD `active_split` text;
